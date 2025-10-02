@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ملک و ملت — سوال جواب</title>
+
+  <!-- Suggested web font: if available in user's environment it will be used; fallback to system fonts -->
+  <style>
+    /* Basic Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+
+    body{
+      font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg,#f7f9fc,#eef6f9);
+      color: #112;
+      line-height: 1.6;
+      padding: 28px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width: 920px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(18,34,63,0.08);
+      overflow: hidden;
+      border: 1px solid rgba(18,34,63,0.05);
+    }
+
+    header{
+      padding: 22px 26px;
+      background: linear-gradient(90deg,#0b6cf6 0%, #4cc3ff 100%);
+      color: #fff;
+    }
+    header h1{
+      font-size: 22px;
+      margin-bottom: 6px;
+      letter-spacing: 0.6px;
+    }
+    header p{ opacity: 0.95; font-size: 14px; }
+
+    main{ padding: 22px 26px; }
+
+    .meta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom: 14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn-muted{ background:#f1f5f9; color:#0b2840; }
+    .btn-primary{ background:#0b6cf6; color:#fff; }
+    .btn-outline{ background:transparent; border:1px solid #dbe9ff; color:#0b6cf6; }
+
+    /* Q&A card list */
+    .qa-list{ display:grid; gap:12px; }
+    .qa{
+      border-radius:10px;
+      overflow:hidden;
+      border: 1px solid rgba(10,34,60,0.06);
+      background: linear-gradient(180deg,#ffffff,#fbfdff);
+    }
+    .qa summary{
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      user-select:none;
+    }
+    details[open] summary{ background: linear-gradient(90deg,#f0f7ff,#ffffff); }
+    .q-text{
+      font-weight:700;
+      font-size:16px;
+      color:#05223a;
+    }
+    .chev{
+      width:28px; height:28px;
+      display:inline-grid; place-items:center;
+      border-radius:8px; background: rgba(11,108,246,0.08);
+      color:#0b6cf6; font-weight:700;
+      transform: rotate(0deg);
+      transition: transform .22s ease;
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+
+    .a{
+      padding: 14px 18px 20px 18px;
+      color:#0d2a3d;
+      background: rgba(11,108,246,0.02);
+      font-size:15px;
+    }
+
+    /* Footer / small */
+    .note{
+      margin-top: 16px;
+      font-size: 13px;
+      color:#37607f;
+      background:#eef9ff;
+      padding:10px 12px;
+      border-radius:8px;
+    }
+
+    /* Responsive */
+    @media (max-width:640px){
+      header h1{ font-size:18px; }
+      .q-text{ font-size:15px; }
+    }
+
+    /* Print-friendly */
+    @media print{
+      body{ background:white; color:black; }
+      header{ background:none; color:black; }
+      .btn{ display:none; }
+    }
+
+    /* Small helper for role label */
+    .role{
+      display:inline-block;
+      padding:4px 8px;
+      border-radius:6px;
+      background: rgba(3,102,214,0.07);
+      color:#034b82;
+      font-size:13px;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <h1>ملک و ملت — سوال و جواب</h1>
+      <p>یہ ویب صفحہ "ملک و ملت" کے موضوع پر ایک آسان اور پیشہ ورانہ سوال-جواب (سکرپٹ) پیش کرتا ہے۔ آپ اسے اسمبلی، پروگرام یا پریزنٹیشن کے لیے استعمال کر سکتے ہیں۔</p>
+    </header>
+
+    <main>
+      <div class="meta">
+        <div class="role">تعلیمی اسکرپٹ</div>
+        <button class="btn btn-primary" onclick="window.print()">پرنٹ کریں</button>
+        <button class="btn btn-muted" id="copyBtn">مواد کاپی کریں</button>
+        <button class="btn btn-outline" id="toggleAllBtn">تمام کھولیں</button>
+      </div>
+
+      <section class="qa-list" aria-label="سوالات و جوابات">
+
+        <!-- Card 1 -->
+        <details class="qa" open>
+          <summary>
+            <span class="q-text">سوال 1: "ملک" اور "ملت" کا کیا مطلب ہے؟</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="a">
+            <strong>علی:</strong> "ملک" کا مطلب ہے وطن، یعنی وہ جگہ جہاں ہم رہتے ہیں — ہمارا دیس۔<br><br>
+            <strong>سارہ:</strong> "ملت" کا مطلب ہے قوم — وہ گروہ لوگ جو ایک عقیدہ، تہذیب اور مشترکہ مقصد رکھتے ہیں۔
+          </div>
+        </details>
+
+        <!-- Card 2 -->
+        <details class="qa">
+          <summary>
+            <span class="q-text">سوال 2: کیا ملک اور ملت کا آپس میں تعلق ہے؟</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="a">
+            جی ہاں۔ ملک ایک جسم کی مانند ہے اور ملت اس جسم کی روح۔ اگر قوم محنتی، دیانتدار اور متحد ہو تو وطن ترقی کرتا ہے؛ اگر ملت کمزور ہو تو ملک بھی متاثر ہوتا ہے۔
+          </div>
+        </details>
+
+        <!-- Card 3 -->
+        <details class="qa">
+          <summary>
+            <span class="q-text">سوال 3: ہم بطور طالب علم اپنے ملک و ملت کے لیے کیا کر سکتے ہیں؟</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="a">
+            تعلیم حاصل کریں، اچھے عادت اپنائیں، سچ بولیں، وقت کی پابندی کریں، صفائی کا خیال رکھیں اور قانون کی پاسداری کریں — یوں آپ ملک کا نام روشن کر سکتے ہیں۔
+          </div>
+        </details>
+
+        <!-- Card 4 -->
+        <details class="qa">
+          <summary>
+            <span class="q-text">سوال 4: ہمارے ملک کو کن خطرات کا سامنا ہے؟</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="a">
+            ناانصافی، جہالت، بیروزگاری اور فساد جیسے مسائل ترقی کی راہ میں رکاوٹ ہیں۔ مگر اگر سب مل کر کوشش کریں تو ان پر قابو پایا جا سکتا ہے۔
+          </div>
+        </details>
+
+        <!-- Card 5 -->
+        <details class="qa">
+          <summary>
+            <span class="q-text">سوال 5: آخر میں پیغام کیا ہوگا؟</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="a">
+            <strong>سارہ کا پیغام:</strong><br>
+            "اپنے ملک سے محبت کریں، اپنی ملت کا فخر بنیں، اور ہر دن کوشش کریں کہ پاکستان کو بہتر بنایا جا سکے۔"<br><br>
+            <strong>علی:</strong> پاکستان زندہ باد!<br>
+            <strong>سارہ:</strong> ملت پائندہ باد!
+          </div>
+        </details>
+
+      </section>
+
+      <div class="note" style="margin-top:14px">
+        استعمال کرنے کا طریقہ: ہر Q/A کو کلک کر کے کھولا یا بند کیا جا سکتا ہے۔ آپ <em>پرنٹ</em> بٹن سے صفحہ پرنٹ کر سکتے ہیں، یا <em>مواد کاپی کریں</em> سے مکمل متن اپنی clipboard میں لے سکتے ہیں۔
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Toggle all details open/close
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const detailsList = document.querySelectorAll('details.qa');
+
+    let allOpen = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allOpen = !allOpen;
+      detailsList.forEach(d => { if(allOpen) d.setAttribute('open',''); else d.removeAttribute('open'); });
+      toggleAllBtn.textContent = allOpen ? 'تمام بند کریں' : 'تمام کھولیں';
+    });
+
+    // Copy content to clipboard
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        // Collect the visible text (questions & answers)
+        let texts = [];
+        detailsList.forEach(d => {
+          const q = d.querySelector('.q-text')?.innerText || '';
+          const a = d.querySelector('.a')?.innerText || '';
+          texts.push(q + "\\n" + a + "\\n");
+        });
+        const full = texts.join("\\n");
+        await navigator.clipboard.writeText(full);
+        copyBtn.textContent = 'کاپی ہو گیا ✅';
+        setTimeout(()=> copyBtn.textContent = 'مواد کاپی کریں', 1700);
+      } catch (err) {
+        copyBtn.textContent = 'کاپی ناکام';
+        console.error(err);
+        setTimeout(()=> copyBtn.textContent = 'مواد کاپی کریں', 1700);
+      }
+    });
+
+    // Improve keyboard accessibility: toggle on Enter/Space when summary focused
+    document.querySelectorAll('summary').forEach(s => {
+      s.setAttribute('tabindex','0');
+      s.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const d = s.parentElement;
+          if(d.hasAttribute('open')) d.removeAttribute('open');
+          else d.setAttribute('open','');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
